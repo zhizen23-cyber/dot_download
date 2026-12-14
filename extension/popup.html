@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dot Download</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="icons/icon48.png" alt="">
+      <div class="brand-copy">
+        <h1>Dot Download</h1>
+        <p>ChatGPT Dots 新文件监控</p>
+      </div>
+    </div>
+    <label class="switch" title="启用监测">
+      <input type="checkbox" id="enabled" aria-label="启用监测">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <main class="main">
+    <section class="card status-card">
+      <div class="status-head">
+        <span class="status-dot is-loading" id="status-dot"></span>
+        <div class="status-copy">
+          <h2 id="status-title">正在连接页面…</h2>
+          <p id="status-sub">正在读取 ChatGPT Dots 页面</p>
+        </div>
+        <button class="scan-btn" id="rescan" type="button" title="重新扫描当前页面" aria-label="重新扫描当前页面">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="status-footer">
+        <div class="stat">
+          <b id="stat-total">—</b>
+          <span>个文件</span>
+        </div>
+        <div class="stat">
+          <b id="stat-downloaded">—</b>
+          <span>已下载</span>
+        </div>
+        <label class="site-toggle" id="site-toggle-wrap" title="只控制当前网站的自动下载，手动下载不受影响">
+          <span>本站自动下载</span>
+          <span class="switch small">
+            <input type="checkbox" id="site-auto" aria-label="本站自动下载">
+            <span class="track"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card options-card">
+      <div class="option-row">
+        <div class="option-copy">
+          <strong>自动下载新文件</strong>
+          <span>文件出现后立即保存</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="auto-download" aria-label="自动下载新文件">
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="option-row chips-row">
+        <span class="option-label">监控类型</span>
+        <div class="chips">
+          <label class="chip">
+            <input type="checkbox" data-kind="archive">
+            <span>压缩包</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" data-kind="blend">
+            <span>BLEND</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" data-kind="html">
+            <span>HTML</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="files-section">
+      <div class="files-head">
+        <h2>检测到的文件</h2>
+        <span class="count-pill" id="files-count">0</span>
+      </div>
+      <div class="file-list-wrap">
+        <ul class="file-list" id="file-list" hidden></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path d="M7 3.5h6.2L18 8.3V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M13 3.5v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m9.5 13 2.5 2.5 2.5-2.5M12 11v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <strong id="empty-title">正在监控新文件</strong>
+          <p id="empty-hint">只下载新出现的内容，打开页面时已有的历史文件不会下载。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>本地处理 · 不上传数据</span>
+    <button class="footer-link" id="open-folder" type="button">打开下载文件夹</button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
